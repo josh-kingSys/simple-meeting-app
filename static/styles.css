@@ -1,0 +1,41 @@
+li + li {
+    margin-top: .75rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin-bottom: 1rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: .5rem;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.button, .back {
+    display: inline-block;
+    padding: .5rem 1rem;
+    border-radius: .375rem;
+    background: #404040;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+}
+
+.wide {
+    display: block;
+    margin-top: 1rem;
+}
+
+.forgot, .register {
+    display: block;
+    text-align: center;
+    margin-block: .5rem;
+}
