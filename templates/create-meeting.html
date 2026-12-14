@@ -4,25 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create New Meeting</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <main class="screen create">
         <h1>Create New Meeting</h1>
-        <label>
-            <input class="cross" type="text" id="meeting-title" placeholder=" ">
-            Meeting Title
-        </label>
-        <label>
-            <input class="cross" type="text" id="tutor-name" placeholder=" ">
-            Tutor Name
-        </label>
-        <label>
-            <textarea class="cross" id="meeting-description" placeholder=" "></textarea>
-            Meeting Description
-        </label>
-        <a class="button small" href="select-document.html" aria-label="Select Doc to Upload"><span>Upload files</span></a>
-        <a class="button wide" href="meetings.html" aria-label="Return to Tutor Meetings"><span>Back</span></a>
+        <form method="post" enctype="multipart/form-data">
+            <label>
+                <input class="cross" type="text" id="meeting-title" name="meeting_title" placeholder=" " required>
+                Meeting Title
+            </label>
+            <label>
+                <input class="cross" type="text" id="tutor-name" name="tutor_name" placeholder=" " required>
+                Tutor Name
+            </label>
+            <label>
+                <textarea class="cross" id="meeting-description" name="meeting_description" placeholder=" "></textarea>
+                Meeting Description
+            </label>
+            <label class="button small">
+                <span>Upload files</span>
+                <input type="file" name="files" multiple hidden>
+            </label>
+            <button class="button wide" type="submit" aria-label="Create meeting"><span>Create meeting</span></button>
+            <a class="button wide" href="{{ url_for('meeting') }}" aria-label="Return to Tutor Meetings"><span>Back</span></a>
+            <p id="file-list"></p>
+            <script>
+                document.querySelector('input[type="file"]').addEventListener('change', e => {
+                    document.getElementById('file-list').textContent =
+                        [...e.target.files].map(f => f.name).join(', ');
+                });
+            </script>
+        </form>
     </main>
 </body>
 </html>

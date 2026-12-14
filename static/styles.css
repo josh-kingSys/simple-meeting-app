@@ -39,3 +39,16 @@ textarea {
     text-align: center;
     margin-block: .5rem;
 }
+
+.error {
+    color: #d33;
+    margin: 0.5rem 0;
+}
+
+.success {
+    color: #2a7a2a;
+    background: #e6f4e6;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin: 0.5rem 0;
+}

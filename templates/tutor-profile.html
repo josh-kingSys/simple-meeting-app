@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Profile</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <main class="screen tutor profile">
-        <a class="back" href="tutors.html">Back</a>
+        <a class="back" href="{{ url_for('tutors') }}">Back</a>
         <h1>Profile</h1>
         <div class="portrait cross" aria-hidden="true"></div>
         <ul class="details">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <main class="screen account registration">
@@ -25,7 +25,7 @@
             <span>Email Address</span>
             <input class="cross" type="email" id="email" placeholder=" " autocomplete="email">
         </label>
-        <a class="button wide" href="index.html" aria-label="Return to log in"><span>Create User</span></a>
+        <a class="button wide" href="{{ url_for('index') }}" aria-label="Return to log in"><span>Create User</span></a>
     </main>
 </body>
 </html>
