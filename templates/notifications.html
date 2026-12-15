@@ -1,20 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Notifications</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <main class="screen notifications">
-        <nav>
-            <a href="{{ url_for('profile') }}">Profile</a> |
-            <a href="{{ url_for('meeting') }}">Meetings</a> |
-            <a href="{{ url_for('tutors') }}">Tutors</a>
-        </nav>
-        <h1>Notifications</h1>
-        
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<main class="screen notifications">
+    <h1>Notifications</h1>
+    <ul>
+        {% for n in notifications %}
+            <li>{{ n.message }}</li>
+        {% else %}
+            <li>No notifications for now...</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

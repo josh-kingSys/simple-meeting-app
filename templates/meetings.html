@@ -1,28 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tutor Meetings</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <main class="screen meetings">
-                {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="success">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        <nav>
-            <a href="profile.html">Profile</a> |
-            <a href="notifications.html">Notifications</a> |
-            <a href="tutors.html">Tutors</a>
-        </nav>
-        <h1>Tutor Meetings</h1>
-        
-        <a class="add" href="{{ url_for('create_meeting') }}">Add New Meeting</a>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Tutor Meetings{% endblock %}
+
+{% block content %}
+<main class="screen meetings">
+    <h1>Tutor Meetings</h1>
+
+    {% if meetings %}
+        <ul class="meeting-list">
+            {% for m in meetings %}
+                <li>
+    <strong>{{ m.title }}</strong> with {{ m.tutor_name }}
+    <small>{{ m.created_at.strftime("%d %b %Y, %H:%M") }}</small>
+</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No meetings for now...</p>
+    {% endif %}
+
+    <a class="add" href="{{ url_for('create_meeting') }}">Add New Meeting</a>
+</main>
+{% endblock %}

@@ -1,27 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Profile</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <main class="screen student profile">
-        <nav>
-            <a href="{{ url_for('meeting') }}">Meetings</a> |
-            <a href="{{ url_for('notifications') }}">Notifications</a> |
-            <a href="{{ url_for('tutors') }}">Tutors</a>
-        </nav>
-        <h1>Profile</h1>
-        <div class="portrait cross" aria-hidden="true"></div>
-        <ul class="details">
-            <li>Name</li>
-            <li>Date of Birth</li>
-            <li>Student ID</li>
-            <li>Address</li>
-            <li>Level</li>
-        </ul>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<main class="screen student profile">
+    <h1>Profile</h1>
+    <div class="portrait cross" aria-hidden="true"></div>
+    <ul class="details">
+        <li>Name: {{ user.name }}</li>
+        <li>Date of Birth: {{ user.date_of_birth or "Not provided" }}</li>
+        <li>Student ID: {{ user.student_id }}</li>
+        <li>Email: {{ user.email }}</li>
+        <li>Address: N/A </li>
+        <li>Level: N/A</li>
+    </ul>
+</main>
+{% endblock %}

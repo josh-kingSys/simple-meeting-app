@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create New Meeting</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Create Meeting{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}   
     <main class="screen create">
         <h1>Create New Meeting</h1>
         <form method="post" enctype="multipart/form-data">
@@ -14,8 +12,13 @@
                 <input class="cross" type="text" id="meeting-title" name="meeting_title" placeholder=" " required>
                 Meeting Title
             </label>
-            <label>
-                <input class="cross" type="text" id="tutor-name" name="tutor_name" placeholder=" " required>
+                        <label>
+                <select class="cross" id="tutor-name" name="tutor_name" required>
+                    <option value="" disabled selected>Select a tutor</option>
+                    {% for t in tutors %}
+                        <option value="{{ t.tutor_name }}">{{ t.tutor_name }}</option>
+                    {% endfor %}
+                </select>
                 Tutor Name
             </label>
             <label>
@@ -37,5 +40,4 @@
             </script>
         </form>
     </main>
-</body>
-</html>
+{% endblock %}

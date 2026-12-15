@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log in</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Log in{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}    
     <main class="screen account login">
         <h1>Log in</h1>
         <form method="post">
@@ -21,7 +19,7 @@
             <a class="forgot" href="{{ url_for('password_reset') }}">Forgot Password?</a>
             <a class="register" href="{{ url_for('register') }}">New user? Click to register</a>
             <button class="button wide" type="submit" aria-label="Log in"><span>Log in</span></button>
+            {% if error %}<p class="error">{{ error }}</p>{% endif %}
         </form>
     </main>
-</body>
-</html>
+{% endblock %}

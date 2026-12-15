@@ -1,31 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Register</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Register student{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}    
     <main class="screen account registration">
         <h1>Register</h1>
-        <label>
-            <span>Enter Name</span>
-            <input class="cross" type="text" id="name" placeholder=" " autocomplete="name">
-        </label>
-        <label>
-            <span>Student ID</span>
-            <input class="cross" type="text" id="student-id" placeholder=" " autocomplete="off">
-        </label>
-        <label>
-            <span>Date of Birth</span>
-            <input class="cross" type="text" id="date-of-birth" placeholder=" " autocomplete="bday">
-        </label>
-        <label>
-            <span>Email Address</span>
-            <input class="cross" type="email" id="email" placeholder=" " autocomplete="email">
-        </label>
-        <a class="button wide" href="{{ url_for('index') }}" aria-label="Return to log in"><span>Create User</span></a>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post">
+            <label>
+                <span>Enter Name</span>
+                <input class="cross" type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
+            </label>
+            <label>
+                <span>Student ID</span>
+                <input class="cross" type="text" id="student-id" name="student_id" placeholder=" " autocomplete="off" required>
+            </label>
+            <label>
+                <span>Date of Birth</span>
+                <input class="cross" type="date" id="date-of-birth" name="date_of_birth" placeholder=" " autocomplete="bday" required>
+            </label>
+            <label>
+                <span>Email Address</span>
+                <input class="cross" type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input class="cross" type="password" id="password" name="password" placeholder=" " autocomplete="new-password" required>
+            </label>
+            <button class="button wide" type="submit" aria-label="Create user"><span>Create User</span></button>
+        </form>
     </main>
-</body>
-</html>
+{% endblock %}    

@@ -1,22 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Profile</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <main class="screen tutor profile">
+{% extends "base.html" %}
+
+{% block title %}Tutor Profile{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<main class="screen tutor profile">
         <a class="back" href="{{ url_for('tutors') }}">Back</a>
         <h1>Profile</h1>
         <div class="portrait cross" aria-hidden="true"></div>
         <ul class="details">
-            <li>Name</li>
-            <li>Office Location</li>
-            <li>Email</li>
-            <li>Drop-in Hours</li>
-        </ul>
+    <li>Name: {{ tutor.name }}</li>
+    <li>Office Location: {{ tutor.office_location }}</li>
+    <li>Email: {{ tutor.email }}</li>
+    <li>Drop-in Hours: {{ drop_in_start.strftime("%H:%M") }} - {{ drop_in_end.strftime("%H:%M") }}</li>
+</ul>
     </main>
-</body>
-</html>
+{% endblock %}

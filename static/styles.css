@@ -1,54 +1,64 @@
-li + li {
-    margin-top: .75rem;
+/* ---------- Base ---------- */
+:root {
+    --text: #222;
+    --muted: #777;
+    --border: #ddd;
+    --bg: #fafafa;
+    --card: #fff;
+    --accent: #404040;
 }
 
-label {
-    display: flex;
-    flex-direction: column;
-    gap: .25rem;
-    margin-bottom: 1rem;
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
 }
 
-input, textarea {
-    width: 100%;
-    padding: .5rem;
-    font: inherit;
+/* ---------- Layout: one centred column ---------- */
+.screen {
+    max-width: 28rem;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
 }
 
-textarea {
-    resize: vertical;
-}
-
-.button, .back {
-    display: inline-block;
-    padding: .5rem 1rem;
-    border-radius: .375rem;
-    background: #404040;
-    color: white;
+h1 {
     text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1.5rem 0;
+}
+
+h2 { font-size: 1.1rem; margin-top: 2rem; }
+
+a { color: var(--accent); }
+
+/* ---------- Nav ---------- */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 1rem;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--muted);
     text-decoration: none;
 }
 
-.wide {
-    display: block;
-    margin-top: 1rem;
+nav a:hover, nav a.active {
+    color: var(--text);
+    font-weight: 600;
 }
 
-.forgot, .register {
-    display: block;
-    text-align: center;
-    margin-block: .5rem;
-}
-
-.error {
-    color: #d33;
-    margin: 0.5rem 0;
-}
-
-.success {
-    color: #2a7a2a;
-    background: #e6f4e6;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    margin: 0.5rem 0;
-}
+/* ---------- Forms ---------- */
+label {
+    display: flex;
+    flex-direction: column;
+    gap:
