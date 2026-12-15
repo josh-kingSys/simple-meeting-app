@@ -68,16 +68,18 @@ def seed_tutors():
         if not Tutors.query.filter_by(email=email).first():
             db.session.add(Tutors(tutor_name=name, office=office, email=email))
     db.session.commit()
+
 #create db table
 with app.app_context():
     db.create_all()
     seed_tutors()
 
-
+#function to create notifications
 def notify(user_id, message):
     db.session.add(Notification(user_id=user_id, message=message))
     db.session.commit()
 
+#routes and application logic
 @app.route("/")
 def home():
     return redirect(url_for("login"))
