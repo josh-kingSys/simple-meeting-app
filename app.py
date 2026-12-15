@@ -56,17 +56,18 @@ class Notification(db.Model):
     message = db.Column(db.String(255), nullable=False)
 
 #hardcoding tutor details
-def seed_tutors():
-    initial_tutors = [
-        Tutors(tutor_name="John Doe", office="Newcastle", email="john.doe@uni.ac.uk"),
-        Tutors(tutor_name="Jill Don", office="Newcastle", email="jill.don@uni.ac.uk"),
-        Tutors(tutor_name="Peter Pan", office="London", email="peter.pan@uni.ac.uk"),
-        Tutors(tutor_name="Sarah Wally", office="Sunderland", email="sarah.wally@uni.ac.uk"),
-    ]
-    if Tutors.query.count() == 0:
-        db.session.add_all(initial_tutors)
-        db.session.commit()
+TUTOR_DATA = [
+    ("John Doe", "Newcastle", "john.doe@uni.ac.uk"),
+    ("Jill Don", "Newcastle", "jill.don@uni.ac.uk"),
+    ("Peter Pan", "London", "peter.pan@uni.ac.uk"),
+    ("Sarah Wally", "Sunderland", "sarah.wally@uni.ac.uk"),
+]
 
+def seed_tutors():
+    for name, office, email in TUTOR_DATA:
+        if not Tutors.query.filter_by(email=email).first():
+            db.session.add(Tutors(tutor_name=name, office=office, email=email))
+    db.session.commit()
 #create db table
 with app.app_context():
     db.create_all()
